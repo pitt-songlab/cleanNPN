@@ -61,12 +61,12 @@ observations from 2025: `df_leaf` and `df_flower`.
 library(cleanNPN)
 
 # Resolve observer conflicts, keep records followed by at least one "yes"
-# within 7 days, and restrict to days 1-200
+# within 7 days, and restrict to days 60-200
 cleaned <- clean_data(
   df_leaf,
   calculate_observation_option = "by_year",
   min_trailing_yes = 1, trailing_window_days = 7,
-  min_doy = 1, max_doy = 200
+  min_doy = 60, max_doy = 200
 )
 
 # Day of year of the first "yes" for each individual, phenophase, and year
