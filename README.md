@@ -1,33 +1,41 @@
 # cleanNPN
 
 <!-- badges: start -->
-
-[![R-CMD-check](https://github.com/username/packagename/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/username/packagename/actions) [![CRAN status](https://www.r-pkg.org/badges/version/packagename)](https://CRAN.R-project.org/package=packagename) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
-
+[![R-CMD-check](https://github.com/pitt-songlab/cleanNPN/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/pitt-songlab/cleanNPN/actions)
+[![R-universe status](https://pitt-songlab.r-universe.dev/badges/cleanNPN)](https://pitt-songlab.r-universe.dev/cleanNPN)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 <!-- badges: end -->
 
-<!-- One or two sentences: what does the package do, and who is it for? -->
+cleanNPN provides tools for cleaning phenophase observation data from the
+[USA National Phenology Network (USA-NPN)](https://www.usanpn.org), and for
+calculating metrics such as the day of first "yes" from the cleaned data. It
+is intended for researchers who work with USA-NPN status and intensity data.
 
-```{=html}
-<!-- Expand on the purpose of the package.
-     - What problem does it solve?
-     - What makes it different from existing packages?
-     - Key features (short bullet list) -->
-```
+Raw status records can contain conflicting reports from different observers,
+isolated "yes" or "no" records that don't fit the surrounding observations,
+and records outside the biologically plausible part of the year. cleanNPN
+lets you filter these out with a configurable sequence of steps.
 
-- Feature 1
-- Feature 2
-- Feature 3
+Key features:
+
+- Resolve conflicting reports by keeping the record from the most experienced observer
+- Filter records using counts of "no" records before, and "yes" records after, each observation
+- Restrict records to a day-of-year window
+- Calculate the day of first "yes" for each individual, phenophase, and year
+- Download example red maple data directly from the USA-NPN
 
 ## Installation
 
-<!-- Install the stable version from R-universe -->
+Install the released version from [R-universe](https://pitt-songlab.r-universe.dev):
 
 ``` r
-install.packages("cleanNPN")
+install.packages(
+  "cleanNPN",
+  repos = c("https://pitt-songlab.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
 
-<!-- Install the development version from GitHub -->
+Or install the development version from GitHub:
 
 ``` r
 # install.packages("pak")
@@ -40,100 +48,127 @@ remotes::install_github("pitt-songlab/cleanNPN")
 
 ### System requirements
 
-<!-- R version, system dependencies, required packages, OS notes -->
+- R (>= 4.1.0), because the package uses the native pipe `|>`
+- Required packages (installed automatically): dplyr, lubridate, rlang, rnpn, slider
+- An internet connection is needed only for `download_test_data()`
 
 ## Quick Start
 
-<!-- A minimal, copy-pasteable example that works right away. -->
+The package includes two example datasets of red maple (*Acer rubrum*)
+observations from 2025: `df_leaf` and `df_flower`.
 
 ``` r
-library(packagename)
+library(cleanNPN)
 
-# Example
-result <- main_function(data)
-result
+# Resolve observer conflicts, keep records followed by at least one "yes"
+# within 7 days, and restrict to days 1-200
+cleaned <- clean_data(
+  df_leaf,
+  calculate_observation_option = "by_year",
+  min_trailing_yes = 1, trailing_window_days = 7,
+  min_doy = 1, max_doy = 200
+)
+
+# Day of year of the first "yes" for each individual, phenophase, and year
+calc_first_yes(cleaned)
 ```
 
 ## Usage
 
-<!-- More detailed examples, organized by task or workflow. -->
+### Example 1: Run the full cleaning sequence
 
-### Example 1: Task name
+`clean_data()` runs up to four steps, and each step runs only when its
+arguments are supplied. Progress messages are printed for each step; wrap the
+call in `suppressMessages()` to silence them.
 
 ``` r
-# Code here
+cleaned <- clean_data(
+  df_leaf,
+  calculate_observation_option = "all_years",
+  min_leading_no = 1, leading_window_days = 7,
+  min_trailing_yes = 1, trailing_window_days = 7,
+  min_doy = 60, max_doy = 200
+)
 ```
 
-### Example 2: Task name
+### Example 2: Use the steps individually
+
+Each step is also available as its own function, so you can inspect
+intermediate results.
 
 ``` r
-# Code here
+resolved <- clean_by_resolving_conflict(df_flower, "by_year")
+counted  <- clean_by_trailing_yes(resolved, trailing_window_days = 7)
+in_window <- clean_by_window(counted, min_doy = 60, max_doy = 200)
+```
+
+### Example 3: Download fresh data
+
+``` r
+leaf_obs <- download_test_data("leaf")
 ```
 
 ## Function Reference
 
-<!-- Brief table of the main exported functions. Link to full docs if using pkgdown. -->
-
-| Function           | Description  |
-|--------------------|--------------|
-| `function_one()`   | What it does |
-| `function_two()`   | What it does |
-| `function_three()` | What it does |
+| Function | Description |
+|---|---|
+| `clean_data()` | Run any combination of the cleaning steps in one call |
+| `clean_by_resolving_conflict()` | Keep the record from the most experienced observer when observers disagree |
+| `clean_by_leading_no()` | Count "no" records in a window *before* each observation |
+| `clean_by_trailing_yes()` | Count "yes" records in a window *after* each observation |
+| `clean_by_window()` | Keep only records within a day-of-year range |
+| `calc_first_yes()` | Find the day of first "yes" per individual, phenophase, and year |
+| `download_test_data()` | Download example red maple data from the USA-NPN |
 
 ## Documentation
 
-<!-- Links to vignettes, pkgdown site, or other documentation. -->
+- [R-universe page](https://pitt-songlab.r-universe.dev/cleanNPN)
+- Help pages: `?clean_data`, or `help(package = "cleanNPN")`
+- Vignette: `vignette("YOUR-VIGNETTE-NAME")`
 
-- [Package website](https://username.github.io/packagename/)
-- [Getting started vignette](https://username.github.io/packagename/articles/packagename.html)
-- Or in R: `vignette("packagename")`
+## Data
 
-## Data (optional)
+| Dataset | Description |
+|---|---|
+| `df_leaf` | 2,248 red maple leaf phenophase records from 2025 |
+| `df_flower` | 1,907 red maple flower phenophase records from 2025 |
 
-<!-- Describe any datasets included with the package. -->
+Both datasets have 24 columns and come from the
+[USA National Phenology Network](https://www.usanpn.org). See `?df_leaf` for
+a description of each column.
 
-##Testing
+## Testing
 
-We have developed testthat unit tests covering all core functions. 
+The package has [testthat](https://testthat.r-lib.org) unit tests covering all
+exported functions. To run them from within R or RStudio, with your working
+directory set to the package root:
 
-```r
-# from within R or RStudio, with your working directory set to the package root
+``` r
 devtools::test()
 ```
 
 ## Citation
 
-<!-- Tell people how to cite your package. Run citation("packagename") in R. -->
+## Citation
 
-To cite this package in publication use:
+To cite this package in publications, run `citation("cleanNPN")` in R, or use:
 
-Shepherd, B. L., Song, Y (2026). cleanNPN. R package version 0.1.0, https://github.com/pitt-songlab/cleanNPN
-
-``` r
-@Manual{, 
-  title = {CleanNPN}, 
-  author = {Brianna Shepherd and Yiluan Song}, 
-  year = {2026}, 
-  note = {R package version 0.1.0}, 
-  url = {<https://github.com/pitt-songlab/cleanNPN>}, }
-```
+Shepherd B, Song Y (2026). *cleanNPN: Reproducible Workflow for Cleaning National Phenology Network Status and Intensity Data*. <https://github.com/pitt-songlab/cleanNPN>.
 
 ## Community Guidelines
 
-<!-- How can others help? Link to CONTRIBUTING.md and your code of conduct. -->
+Contributions are welcome! Please read the
+[contributing guidelines](CONTRIBUTING.md) and note that this project follows
+a [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Contributions are welcome! Please read the [contributing guidelines](CONTRIBUTING.md) and note that this project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
-
-- Report bugs or request features via [GitHub Issues](https://github.com/username/packagename/issues)
+- Report bugs or request features via [GitHub Issues](https://github.com/pitt-songlab/cleanNPN/issues)
 - Submit pull requests against the `main` branch
 
-If you encounter a bug or have a suggestion for improvement, please open an issue in the GitHub Issue Tracker. Please provide a minimal reproducible example (reprex) if reporting a bug.
-
-If you have questions regarding the usage of the package or need help with a specific workflow, please contact the maintainer, NAME HERE.
+If you report a bug, please include a minimal reproducible example (reprex).
+For questions about usage or a specific workflow, contact the maintainer,
+YOUR NAME.
 
 ## License
-
-<!-- State the license and link to the LICENSE file. -->
 
 This package is released under the [MIT License](LICENSE.md).
 
@@ -143,6 +178,4 @@ This package is released under the [MIT License](LICENSE.md).
 
 ## Contact
 
-<!-- Maintainer name and preferred contact method. -->
-
-Maintainer: Your Name ([\@username](https://github.com/username))
+Maintainer: YOUR NAME ([@YOUR-GITHUB-HANDLE](https://github.com/YOUR-GITHUB-HANDLE))

@@ -1,0 +1,11 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "cleanNPN: Reproducible Workflow for Cleaning National Phenology Network Status and Intensity Data",
+  author  = c(
+    person("Brianna", "Shepherd"),
+    person("Yiluan", "Song")
+  ),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://github.com/pitt-songlab/cleanNPN"
+)
