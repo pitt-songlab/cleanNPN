@@ -37,12 +37,13 @@
 #' @param phenophase A character string specifying which phenophase class to
 #'   download. One of `"leaf"` (the default) or `"flower"`.
 #'
-#' @return A data frame of status-and-intensity observations as returned by
+#' #' @return A data frame of status-and-intensity observations as returned by
 #'   [rnpn::npn_download_status_data()], with one row per observation record.
 #'   It includes the standard USA-NPN columns (such as `individual_id`,
 #'   `phenophase_id`, `observation_date`, `day_of_year`, and
 #'   `phenophase_status`) plus `observedby_person_id`, `site_name`, and
-#'   `dataset_id`.
+#'   `dataset_id`. Unlike the raw download, `observation_date` is converted
+#'   to class `Date`.
 #'
 #' @examples
 #' \dontrun{
@@ -67,15 +68,19 @@ download_test_data <- function(phenophase = c("leaf", "flower")) {
   spid <- 3 # NPN species ID for Red maple
 
   pheno_class_id <- switch(phenophase,
-    leaf = 3,
-    flower = 7
+                           leaf = 3,
+                           flower = 7
   )
 
-  rnpn::npn_download_status_data(
+  npn_data <- rnpn::npn_download_status_data(
     request_source = "package_example_dataset_cleanNPN",
     years = 2025,
     species_ids = spid,
     pheno_class_ids = pheno_class_id,
     additional_fields = c("ObservedBy_Person_ID", "Site_Name", "Dataset_ID")
   )
+
+  npn_data$observation_date <- as.Date(npn_data$observation_date)
+
+  npn_data
 }

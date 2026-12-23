@@ -8,15 +8,15 @@ download_test_data(phenophase = c("leaf", "flower"))
 }
 \arguments{
 \item{phenophase}{A character string specifying which phenophase class to
-download. One of \code{"leaf"} (the default) or \code{"flower"}.}
-}
-\value{
-A data frame of status-and-intensity observations as returned by
+download. One of \code{"leaf"} (the default) or \code{"flower"}.
+
+#' @return A data frame of status-and-intensity observations as returned by
 \code{\link[rnpn:npn_download_status_data]{rnpn::npn_download_status_data()}}, with one row per observation record.
 It includes the standard USA-NPN columns (such as \code{individual_id},
 \code{phenophase_id}, \code{observation_date}, \code{day_of_year}, and
 \code{phenophase_status}) plus \code{observedby_person_id}, \code{site_name}, and
-\code{dataset_id}.
+\code{dataset_id}. Unlike the raw download, \code{observation_date} is converted
+to class \code{Date}.}
 }
 \description{
 Downloads one year (2025) of individual phenophase status and intensity

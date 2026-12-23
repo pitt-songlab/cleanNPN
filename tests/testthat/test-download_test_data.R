@@ -108,3 +108,21 @@ test_that("live download returns the documented columns", {
     "phenophase_status", "observedby_person_id", "site_name", "dataset_id"
   ) %in% names(result)))
 })
+
+test_that("observation_date is converted from text to Date", {
+  skip_if_not_installed("rnpn")
+
+  # The real download returns dates as text, so make the fake do the same
+  text_dates <- fake_npn_data
+  text_dates$observation_date <- as.character(text_dates$observation_date)
+
+  testthat::local_mocked_bindings(
+    npn_download_status_data = function(...) text_dates,
+    .package = "rnpn"
+  )
+
+  result <- download_test_data("leaf")
+
+  expect_s3_class(result$observation_date, "Date")
+  expect_equal(result$observation_date, fake_npn_data$observation_date)
+})
