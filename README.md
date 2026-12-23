@@ -156,15 +156,14 @@ Shepherd B, Song Y (2026). *cleanNPN: Reproducible Workflow for Cleaning Nationa
 ## Community Guidelines
 
 Contributions are welcome! Please read the
-[contributing guidelines](.github/CONTRIBUTING.md) and note that this project follows
-a [Code of Conduct](CODE_OF_CONDUCT.md).
+[contributing guidelines](.github/CONTRIBUTING.md).
 
 - Report bugs or request features via [GitHub Issues](https://github.com/pitt-songlab/cleanNPN/issues)
 - Submit pull requests against the `main` branch
 
 If you report a bug, please include a minimal reproducible example (reprex).
-For questions about usage or a specific workflow, contact the maintainer,
-YOUR NAME.
+For questions about usage or a specific workflow, please open an issue on
+[GitHub Issues](https://github.com/pitt-songlab/cleanNPN/issues).
 
 ## License
 
@@ -176,4 +175,4 @@ This package is released under the [MIT License](LICENSE).
 
 ## Contact
 
-Maintainer: YOUR NAME ([@YOUR-GITHUB-HANDLE](https://github.com/YOUR-GITHUB-HANDLE))
+Please use [GitHub Issues](https://github.com/pitt-songlab/cleanNPN/issues) for questions and bug reports.
