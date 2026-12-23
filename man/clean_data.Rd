@@ -143,17 +143,17 @@ clean_data(obs, calculate_observation_option = "by_year")
 # Keep records followed by at least 2 "yes" observations within 7 days
 clean_data(obs, min_trailing_yes = 2, trailing_window_days = 7)
 
-# Include same-date conflicts in the count
+# Include same-date conflicts in the count (keeps 3 rows)
 clean_data(
   obs,
-  min_trailing_yes = 2, trailing_window_days = 7,
+  min_trailing_yes = 3, trailing_window_days = 7,
   include_conflict = TRUE
 )
 
-# Exclude same-date conflicts from the count
+# Exclude same-date conflicts from the count (keeps 2 rows)
 clean_data(
   obs,
-  min_trailing_yes = 2, trailing_window_days = 7,
+  min_trailing_yes = 3, trailing_window_days = 7,
   include_conflict = FALSE
 )
 
