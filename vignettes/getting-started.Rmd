@@ -1,8 +1,8 @@
 ---
-title: "Getting Started with cleanNPN"
+title: "Getting Started"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting Started with cleanNPN}
+  %\VignetteIndexEntry{Getting Started}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -116,7 +116,7 @@ df_flower_onset_clean <- df_flower_clean |>
 ```
 
 ```{r flower-box, echo = FALSE, fig.width = 5, fig.height = 4, fig.alt = "Boxplots of flower onset day of year for original and cleaned data."}
-#| echo: false
+
 bind_rows(
   df_flower_onset |> mutate(group = "original"),
   df_flower_onset_clean |> mutate(group = "clean")
@@ -171,7 +171,6 @@ df_flower_onset_all <- ls_df_flower |>
 Compare the distribution of onset dates across cleaning methods.
 
 ```{r violin-all, echo = FALSE, fig.width = 8, fig.height = 4, fig.alt = "Violin plots of flower onset day of year for the original data, each cleaning step alone, and all methods combined."}
-#| echo: false
 
 # Visualize distribution of onset date
 okabe_ito <- c(

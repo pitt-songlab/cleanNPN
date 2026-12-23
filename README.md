@@ -124,7 +124,7 @@ leaf_obs <- download_test_data("leaf")
 
 - [R-universe page](https://pitt-songlab.r-universe.dev/cleanNPN)
 - Help pages: `?clean_data`, or `help(package = "cleanNPN")`
-- Vignette: `vignette("YOUR-VIGNETTE-NAME")`
+- Vignette: `vignette("getting-started")`
 
 ## Data
 
@@ -146,8 +146,6 @@ directory set to the package root:
 ``` r
 devtools::test()
 ```
-
-## Citation
 
 ## Citation
 
