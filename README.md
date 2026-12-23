@@ -3,7 +3,7 @@
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/pitt-songlab/cleanNPN/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/pitt-songlab/cleanNPN/actions)
 [![R-universe status](https://pitt-songlab.r-universe.dev/badges/cleanNPN)](https://pitt-songlab.r-universe.dev/cleanNPN)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 <!-- badges: end -->
 
 cleanNPN provides tools for cleaning phenophase observation data from the
@@ -156,7 +156,7 @@ Shepherd B, Song Y (2026). *cleanNPN: Reproducible Workflow for Cleaning Nationa
 ## Community Guidelines
 
 Contributions are welcome! Please read the
-[contributing guidelines](CONTRIBUTING.md) and note that this project follows
+[contributing guidelines](.github/CONTRIBUTING.md) and note that this project follows
 a [Code of Conduct](CODE_OF_CONDUCT.md).
 
 - Report bugs or request features via [GitHub Issues](https://github.com/pitt-songlab/cleanNPN/issues)
@@ -168,7 +168,7 @@ YOUR NAME.
 
 ## License
 
-This package is released under the [MIT License](LICENSE.md).
+This package is released under the [MIT License](LICENSE).
 
 ## Acknowledgments
 
