@@ -32,14 +32,28 @@ test_that("returns data unchanged, with no messages, when no step is requested",
   expect_length(capture_messages(clean_data(obs)), 0)
 })
 
-test_that("a window length without its threshold (or vice versa) skips the step", {
+test_that("a window length without its threshold (or vice versa) skips the step with a warning", {
   obs <- make_example_obs()
 
-  expect_identical(quiet_clean(obs, leading_window_days = 7), obs)
-  expect_identical(quiet_clean(obs, min_leading_no = 1), obs)
-  expect_identical(quiet_clean(obs, trailing_window_days = 7), obs)
-  expect_identical(quiet_clean(obs, min_trailing_yes = 1), obs)
-  expect_length(capture_messages(clean_data(obs, min_leading_no = 1)), 0)
+  expect_warning(result <- quiet_clean(obs, leading_window_days = 7), "min_leading_no")
+  expect_identical(result, obs)
+
+  expect_warning(result <- quiet_clean(obs, min_leading_no = 1), "min_leading_no")
+  expect_identical(result, obs)
+
+  expect_warning(result <- quiet_clean(obs, trailing_window_days = 7), "min_trailing_yes")
+  expect_identical(result, obs)
+
+  expect_warning(result <- quiet_clean(obs, min_trailing_yes = 1), "min_trailing_yes")
+  expect_identical(result, obs)
+})
+
+test_that("no warning when both arguments of a pair, or neither, are supplied", {
+  obs <- make_example_obs()
+
+  expect_no_warning(quiet_clean(obs))
+  expect_no_warning(quiet_clean(obs, min_leading_no = 1, leading_window_days = 7))
+  expect_no_warning(quiet_clean(obs, min_trailing_yes = 1, trailing_window_days = 7))
 })
 
 test_that("conflict resolution alone keeps the most experienced observer", {

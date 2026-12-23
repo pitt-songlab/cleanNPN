@@ -47,25 +47,26 @@ group observations when \code{calculate_observation_option = "other"}. See
 
 \item{min_leading_no}{A single number giving the minimum \code{leading_no_count}
 a record must have to be kept. Must be supplied together with
-\code{leading_window_days}. See \code{\link[=clean_by_leading_no]{clean_by_leading_no()}} for details. Defaults
+\code{leading_window_days}; if only one of the two is supplied, the step is
+skipped with a warning. See \code{\link[=clean_by_leading_no]{clean_by_leading_no()}} for details. Defaults
 to \code{NULL} (step skipped).}
 
 \item{leading_window_days}{A single positive number giving the length, in
 days, of the window preceding each observation in which "no" records are
 counted. Must be supplied together with \code{min_leading_no}; if only one of
-the two is supplied, the step is skipped. See \code{\link[=clean_by_leading_no]{clean_by_leading_no()}} for
-details. Defaults to \code{NULL} (step skipped).}
+the two is supplied, the step is skipped with a warning. See
+\code{\link[=clean_by_leading_no]{clean_by_leading_no()}} for details. Defaults to \code{NULL} (step skipped).}
 
 \item{min_trailing_yes}{A single number giving the minimum
 \code{trailing_yes_count} a record must have to be kept. Must be supplied
 together with \code{trailing_window_days}; if only one of the two is supplied,
-the step is skipped. See \code{\link[=clean_by_trailing_yes]{clean_by_trailing_yes()}} for details. Defaults
-to \code{NULL} (step skipped).}
+the step is skipped with a warning. See \code{\link[=clean_by_trailing_yes]{clean_by_trailing_yes()}} for
+details. Defaults to \code{NULL} (step skipped).}
 
 \item{trailing_window_days}{A single positive number giving the length, in
 days, of the window following each observation in which "yes" records
 are counted. Must be supplied together with \code{min_trailing_yes}; if only
-one of the two is supplied, the step is skipped. See
+one of the two is supplied, the step is skipped with a warning. See
 \code{\link[=clean_by_trailing_yes]{clean_by_trailing_yes()}} for details. Defaults to \code{NULL} (step skipped).}
 
 \item{include_conflict}{A single logical value specifying whether to count

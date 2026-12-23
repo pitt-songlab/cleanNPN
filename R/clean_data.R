@@ -55,22 +55,23 @@
 #'   [clean_by_resolving_conflict()] for details. Defaults to `NULL`.
 #' @param min_leading_no A single number giving the minimum `leading_no_count`
 #'   a record must have to be kept. Must be supplied together with
-#'   `leading_window_days`. See [clean_by_leading_no()] for details. Defaults
+#'   `leading_window_days`; if only one of the two is supplied, the step is
+#'   skipped with a warning. See [clean_by_leading_no()] for details. Defaults
 #'   to `NULL` (step skipped).
 #' @param leading_window_days A single positive number giving the length, in
 #'   days, of the window preceding each observation in which "no" records are
 #'   counted. Must be supplied together with `min_leading_no`; if only one of
-#'   the two is supplied, the step is skipped. See [clean_by_leading_no()] for
-#'   details. Defaults to `NULL` (step skipped).
+#'   the two is supplied, the step is skipped with a warning. See
+#'   [clean_by_leading_no()] for details. Defaults to `NULL` (step skipped).
 #' @param min_trailing_yes A single number giving the minimum
 #'   `trailing_yes_count` a record must have to be kept. Must be supplied
 #'   together with `trailing_window_days`; if only one of the two is supplied,
-#'   the step is skipped. See [clean_by_trailing_yes()] for details. Defaults
-#'   to `NULL` (step skipped).
+#'   the step is skipped with a warning. See [clean_by_trailing_yes()] for
+#'   details. Defaults to `NULL` (step skipped).
 #' @param trailing_window_days A single positive number giving the length, in
 #'   days, of the window following each observation in which "yes" records
 #'   are counted. Must be supplied together with `min_trailing_yes`; if only
-#'   one of the two is supplied, the step is skipped. See
+#'   one of the two is supplied, the step is skipped with a warning. See
 #'   [clean_by_trailing_yes()] for details. Defaults to `NULL` (step skipped).
 #' @param include_conflict A single logical value specifying whether to count
 #'   same-date conflicting "yes" and "no" records in the leading and trailing
@@ -151,6 +152,24 @@ clean_data <- function(data,
                        include_conflict = TRUE,
                        min_doy = NULL, max_doy = NULL) {
   data_clean <- data
+
+  if (xor(is.null(leading_window_days), is.null(min_leading_no))) {
+    warning(
+      "The leading \"no\" step was skipped because only one of ",
+      "`min_leading_no` and `leading_window_days` was supplied. ",
+      "Supply both to run it.",
+      call. = FALSE
+    )
+  }
+
+  if (xor(is.null(trailing_window_days), is.null(min_trailing_yes))) {
+    warning(
+      "The trailing \"yes\" step was skipped because only one of ",
+      "`min_trailing_yes` and `trailing_window_days` was supplied. ",
+      "Supply both to run it.",
+      call. = FALSE
+    )
+  }
 
   if (!is.null(calculate_observation_option)) {
     message("Cleaning by resolving conflict")
