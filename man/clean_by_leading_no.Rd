@@ -69,16 +69,17 @@ obs <- data.frame(
   phenophase_id = 501,
   observation_date = as.Date(c(
     "2023-12-28", "2023-12-31", "2024-01-02",
-    "2024-01-03", "2024-01-03"
+    "2024-01-03", "2024-01-03", "2024-01-05"
   )),
-  phenophase_status = c(0, 0, 0, 1, 0)
+  phenophase_status = c(0, 0, 0, 1, 0, 1)
 )
 
 # The two records on Jan 3 conflict (one "yes" and one "no"). Counts for
 # early January include "no" records from December of the prior year.
+# The Jan 5 record counts 3 "no" records, including the conflicting one.
 clean_by_leading_no(obs, leading_window_days = 7, include_conflict = TRUE)
 
-# Exclude conflicting "no" records, which lowers the count for Jan 5
+# Exclude conflicting "no" records, which lowers the Jan 5 count to 2
 clean_by_leading_no(obs, leading_window_days = 7, include_conflict = FALSE)
 
 }

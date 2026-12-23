@@ -18,7 +18,7 @@ the following columns:
 \code{0} = no, \code{-1} = uncertain.}
 }}
 
-\item{trailing_window_days}{A single postive number giving the length
+\item{trailing_window_days}{A single positive number giving the length
 of the forward-looking window, in days. The window starts the day after
 each observation date and ends this many days after it. Defaults to \code{7}.}
 

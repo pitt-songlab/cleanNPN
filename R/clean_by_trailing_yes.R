@@ -34,7 +34,7 @@
 #'     \item{`phenophase_status`}{Integer status of the phenophase: `1` = yes,
 #'       `0` = no, `-1` = uncertain.}
 #'   }
-#' @param trailing_window_days A single postive number giving the length
+#' @param trailing_window_days A single positive number giving the length
 #'   of the forward-looking window, in days. The window starts the day after
 #'   each observation date and ends this many days after it. Defaults to `7`.
 #' @param include_conflict A single logical value specifying whether to
