@@ -171,7 +171,16 @@ This package is released under the [MIT License](LICENSE).
 
 ## Acknowledgments
 
-<!-- Credit collaborators, funders, or packages that inspired this one. -->
+## Acknowledgments
+
+cleanNPN works with data collected by the volunteer and professional observers
+who contribute to [Nature's Notebook](https://www.usanpn.org/nn), the
+observation program of the
+[USA National Phenology Network](https://www.usanpn.org). Thank you to the
+USA-NPN and its observers for making these data openly available.
+
+Data access in this package relies on the
+[rnpn](https://github.com/usa-npn/rnpn) package.
 
 ## Contact
 
