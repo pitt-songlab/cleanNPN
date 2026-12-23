@@ -17,9 +17,9 @@
 #'     count "no" records from the previous December, and so on across any
 #'     year boundary.
 #'  \item `leading_no_count` counts the number of "no" **records**
-#' .   in the window, not the number of consecutive "no" days. Days without any
-#' .   observation do not contribute to the count.
-#' . \item This function is the backward-looking counterpart to
+#'    in the window, not the number of consecutive "no" days. Days without any
+#'    observation do not contribute to the count.
+#'  \item This function is the backward-looking counterpart to
 #'    [clean_by_trailing_yes()], which counts "yes" records in the window **after**
 #'    each observation.
 #' }

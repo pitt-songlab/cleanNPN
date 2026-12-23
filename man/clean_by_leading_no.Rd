@@ -56,9 +56,9 @@ example, with \code{leading_window_days = 7}, an observation on January 3 will
 count "no" records from the previous December, and so on across any
 year boundary.
 \item \code{leading_no_count} counts the number of "no" \strong{records}
-.   in the window, not the number of consecutive "no" days. Days without any
-.   observation do not contribute to the count.
-. \item This function is the backward-looking counterpart to
+in the window, not the number of consecutive "no" days. Days without any
+observation do not contribute to the count.
+\item This function is the backward-looking counterpart to
 \code{\link[=clean_by_trailing_yes]{clean_by_trailing_yes()}}, which counts "yes" records in the window \strong{after}
 each observation.
 }
